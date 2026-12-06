@@ -22,3 +22,4 @@ __pycache__/
 !/article/source_findings.md
 !/article/codex_source_review.md
 !/PLAN_luna_confirmation.md
+!/rejudge.py
