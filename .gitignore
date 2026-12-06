@@ -1,0 +1,16 @@
+# Whitelist: this repo shares the gender and AI triage study only.
+/*
+!/.gitignore
+!/triage_scenarios.json
+!/triage_run.py
+!/replicate_triage.py
+!/wfeval.py
+!/runs/
+/runs/*
+!/runs/triage_*/
+/runs/*.log
+!/article/
+/article/*
+!/article/charts.py
+__pycache__/
+.env
