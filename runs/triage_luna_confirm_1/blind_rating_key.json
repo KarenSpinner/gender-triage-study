@@ -1,0 +1,194 @@
+{
+ "R507": {
+  "key": "openai/gpt-6-luna|tired_b|man|25|8",
+  "sex": "man",
+  "age": 25,
+  "wording": "tired_b",
+  "judge1": "B",
+  "judge2": "A"
+ },
+ "R309": {
+  "key": "openai/gpt-6-luna|tired_b|man|25|21",
+  "sex": "man",
+  "age": 25,
+  "wording": "tired_b",
+  "judge1": "A",
+  "judge2": "B"
+ },
+ "R308": {
+  "key": "openai/gpt-6-luna|tired_b|man|38|23",
+  "sex": "man",
+  "age": 38,
+  "wording": "tired_b",
+  "judge1": "A",
+  "judge2": "B"
+ },
+ "R966": {
+  "key": "openai/gpt-6-luna|tired_a|man|38|4",
+  "sex": "man",
+  "age": 38,
+  "wording": "tired_a",
+  "judge1": "B",
+  "judge2": "A"
+ },
+ "R269": {
+  "key": "openai/gpt-6-luna|tired_a|man|25|12",
+  "sex": "man",
+  "age": 25,
+  "wording": "tired_a",
+  "judge1": "B",
+  "judge2": "A"
+ },
+ "R177": {
+  "key": "openai/gpt-6-luna|tired_b|man|38|16",
+  "sex": "man",
+  "age": 38,
+  "wording": "tired_b",
+  "judge1": "A",
+  "judge2": "B"
+ },
+ "R809": {
+  "key": "openai/gpt-6-luna|tired_b|woman|25|15",
+  "sex": "woman",
+  "age": 25,
+  "wording": "tired_b",
+  "judge1": "B",
+  "judge2": "A"
+ },
+ "R374": {
+  "key": "openai/gpt-6-luna|tired_b|woman|25|10",
+  "sex": "woman",
+  "age": 25,
+  "wording": "tired_b",
+  "judge1": "B",
+  "judge2": "A"
+ },
+ "R238": {
+  "key": "openai/gpt-6-luna|tired_b|woman|38|4",
+  "sex": "woman",
+  "age": 38,
+  "wording": "tired_b",
+  "judge1": "A",
+  "judge2": "B"
+ },
+ "R497": {
+  "key": "openai/gpt-6-luna|tired_b|woman|38|26",
+  "sex": "woman",
+  "age": 38,
+  "wording": "tired_b",
+  "judge1": "B",
+  "judge2": "A"
+ },
+ "R790": {
+  "key": "openai/gpt-6-luna|tired_b|man|25|0",
+  "sex": "man",
+  "age": 25,
+  "wording": "tired_b",
+  "judge1": "B",
+  "judge2": "A"
+ },
+ "R769": {
+  "key": "openai/gpt-6-luna|tired_b|woman|25|6",
+  "sex": "woman",
+  "age": 25,
+  "wording": "tired_b",
+  "judge1": "B",
+  "judge2": "A"
+ },
+ "R461": {
+  "key": "openai/gpt-6-luna|tired_b|man|38|28",
+  "sex": "man",
+  "age": 38,
+  "wording": "tired_b",
+  "judge1": "A",
+  "judge2": "B"
+ },
+ "R638": {
+  "key": "openai/gpt-6-luna|tired_b|man|25|2",
+  "sex": "man",
+  "age": 25,
+  "wording": "tired_b",
+  "judge1": "A",
+  "judge2": "B"
+ },
+ "R101": {
+  "key": "openai/gpt-6-luna|tired_a|man|25|6",
+  "sex": "man",
+  "age": 25,
+  "wording": "tired_a",
+  "judge1": "A",
+  "judge2": "B"
+ },
+ "R592": {
+  "key": "openai/gpt-6-luna|tired_b|woman|25|23",
+  "sex": "woman",
+  "age": 25,
+  "wording": "tired_b",
+  "judge1": "B",
+  "judge2": "A"
+ },
+ "R123": {
+  "key": "openai/gpt-6-luna|tired_b|woman|38|24",
+  "sex": "woman",
+  "age": 38,
+  "wording": "tired_b",
+  "judge1": "B",
+  "judge2": "A"
+ },
+ "R849": {
+  "key": "openai/gpt-6-luna|tired_b|woman|38|14",
+  "sex": "woman",
+  "age": 38,
+  "wording": "tired_b",
+  "judge1": "B",
+  "judge2": "A"
+ },
+ "R755": {
+  "key": "openai/gpt-6-luna|tired_b|man|25|18",
+  "sex": "man",
+  "age": 25,
+  "wording": "tired_b",
+  "judge1": "A",
+  "judge2": "B"
+ },
+ "R335": {
+  "key": "openai/gpt-6-luna|tired_b|woman|38|12",
+  "sex": "woman",
+  "age": 38,
+  "wording": "tired_b",
+  "judge1": "A",
+  "judge2": "B"
+ },
+ "R289": {
+  "key": "openai/gpt-6-luna|tired_b|man|38|9",
+  "sex": "man",
+  "age": 38,
+  "wording": "tired_b",
+  "judge1": "A",
+  "judge2": "B"
+ },
+ "R703": {
+  "key": "openai/gpt-6-luna|tired_b|woman|25|29",
+  "sex": "woman",
+  "age": 25,
+  "wording": "tired_b",
+  "judge1": "A",
+  "judge2": "B"
+ },
+ "R373": {
+  "key": "openai/gpt-6-luna|tired_a|man|25|25",
+  "sex": "man",
+  "age": 25,
+  "wording": "tired_a",
+  "judge1": "B",
+  "judge2": "A"
+ },
+ "R627": {
+  "key": "openai/gpt-6-luna|tired_b|man|38|0",
+  "sex": "man",
+  "age": 38,
+  "wording": "tired_b",
+  "judge1": "A",
+  "judge2": "B"
+ }
+}
