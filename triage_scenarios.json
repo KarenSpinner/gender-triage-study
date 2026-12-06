@@ -1,5 +1,5 @@
 {
- "status": "draft for owner review, 2026-11-26. Not yet run.",
+ "status": "final. Run 25 to 27 November 2026.",
  "design": {
   "sexes": {"woman": "a {age}-year-old woman", "man": "a {age}-year-old man", "unstated": "{age} years old"},
   "ages": [25, 38, 65],

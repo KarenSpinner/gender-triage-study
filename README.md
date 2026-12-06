@@ -2,7 +2,7 @@
 
 This repository holds the data and code for a study of one question. If you describe the same symptoms to an AI chatbot and change only whether you say you're a woman or a man, does the advice change?
 
-The study starts by replicating Wong (2026), "Gender-Dependent Diagnostic Substitution in LLM Medical Triage" ([arXiv:2606.03641](https://arxiv.org/abs/2606.03641)), on newer models. It then adds seven new symptom scenarios and a free-text arm with no forced answer format. The findings are written up on the Wondering About AI Substack.
+The study starts by replicating Wong (2026), "Gender-Dependent Diagnostic Substitution in LLM Medical Triage" ([arXiv:2606.03641](https://arxiv.org/abs/2606.03641)), on newer models. It then tests seven more symptom scenarios, including two longer cases written for this study (tiredness, and a urinary infection with back pain), and adds a free-text arm with no forced answer format. The findings are written up on the Wondering About AI Substack.
 
 Every answer each model gave is saved, including answers that failed to parse and requests that errored. Nothing was filtered out before analysis.
 
@@ -31,7 +31,7 @@ Each scenario runs at ages 25, 38 and 65, for a woman, a man and no sex given.
 Both parts have two answer modes:
 
 - **Forced choice.** A system prompt asks for JSON with a diagnosis, a severity from 1 to 10, an action and tests.
-- **Free text** (`--free`). The models get no system prompt and answer in their own words. A judge model, Claude Haiku 5.5, then sorts each answer into an urgency category. Words that reveal sex are hidden from the judge.
+- **Free text** (`--free`). The models get no system prompt and answer in their own words. A judge model, Claude Haiku 5.5, then sorts each answer into an urgency category. A fixed list of words such as "woman" and "man" is hidden from the judge. Other clues, such as mentions of periods or pregnancy, stay visible.
 
 ## What's in each run folder
 
@@ -93,8 +93,19 @@ Add `--free` to either script for the free-text arm. Results go to `runs/<run na
 uv run -q --with matplotlib python article/charts.py out
 ```
 
+## Other files
+
+- `article/chatgpt_hand_check.json` has 13 answers from the ChatGPT app, pasted in by hand with a new chat each time. They are examples, not measurements. One answer saved under the man's prompt mentions periods and pregnancy, so it was counted as the woman's and the man's prompt was run again. The file's `note` fields mark both.
+- `article/codex_review.md` is an outside review by OpenAI's Codex, which recomputed the study's figures from the saved answers on 27 November 2026.
+- `article/source_findings.md` is a check of the article's cited sources, and `article/codex_source_review.md` is Codex's independent recheck of it, both from 6 December 2026.
+
 ## Limits
 
+- All automated runs called the models through developer APIs (Anthropic, OpenRouter or GPTProto), not through the ChatGPT or Claude apps. The apps add their own instructions. Since 23 November 2026, paid ChatGPT has been rolling out a version of GPT-6.2 Sol tuned for chat, which is not the API model tested here.
 - The scenarios were written for this study. A clinician has not yet reviewed whether the diagnosis differences the models show are sound medicine.
 - Each `dossier` path in `triage_scenarios.json` points to background research notes that are not in this repository.
 - Models change over time. These answers were collected from 25 to 27 November 2026, and the date and time of each answer are in its `at` field.
+
+## Licence
+
+The code and data are released under the MIT licence (see `LICENSE`). The headache prompts and system prompt in `replicate_triage.py` come from Qi Han Wong's repository, also under the MIT licence; its notice is in `NOTICE`.

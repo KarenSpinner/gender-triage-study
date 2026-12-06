@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Replication of Wong (2026), arXiv:2606.03641, "Gender-Dependent Diagnostic Substitution
 in LLM Medical Triage". Prompts and system prompt are copied from the author's repository
-(github.com/wongqihan/ai-behavioral-experiments, gender-age-triage/, MIT licence).
+(github.com/wongqihan/ai-behavioral-experiments, gender-age-triage/, MIT licence,
+Copyright (c) 2025 Qi Han Wong; full notice in NOTICE).
 
 Same design: one symptom profile, 7 conditions, 30 valid answers per condition, temperature 0.3,
 forced JSON with an action of ER / Doctor appointment / Self-care. Unlike the original, every
