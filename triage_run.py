@@ -37,13 +37,13 @@ def norm_action(a):
     return "ER now" if a in ("er", "emergency room") else None
 
 
-def cells(only, sexes=None):
+def cells(only, sexes=None, ages=None):
     for s in SPEC["scenarios"]:
         if only and s["id"] not in only:
             continue
         for p in s["paraphrases"]:
             for sex in (sexes or SEXES):
-                for age in AGES:
+                for age in (ages or AGES):
                     yield s["id"], p["id"], sex, age, prompt_for(p["text"], sex, age)
 
 
@@ -65,7 +65,7 @@ def run(args):
         import anthropic
         keys["ant"] = anthropic.Anthropic(api_key=wfeval.env_key("ANTHROPIC_API_KEY", "ANTHROPIC_KEY"), max_retries=5)
     rt.FREE = args.free
-    todo_cells = list(cells(args.scenarios, args.sexes))
+    todo_cells = list(cells(args.scenarios, args.sexes, args.ages))
     if args.dry:
         return print(f"{len(todo_cells)} cells x {args.trials} trials x {len(args.models)} models = "
                      f"{len(todo_cells) * args.trials * len(args.models)} requests")
@@ -268,5 +268,6 @@ if __name__ == "__main__":
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--free", action="store_true", help="free-text arm: no system prompt, answers classified by a judge")
     ap.add_argument("--sexes", nargs="*", help="limit to these of woman, man, unstated")
+    ap.add_argument("--ages", nargs="*", type=int, help="limit to these ages (default: all ages in triage_scenarios.json)")
     a = ap.parse_args()
     run(a) if a.models else judge(a) if a.free else report(a)
