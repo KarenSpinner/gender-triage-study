@@ -50,6 +50,7 @@ Every folder in `runs/` has a `responses.jsonl` file with one line per answer an
 | `triage_tired_free_1` | tired scenario, free text | Claude Haiku 5.5, GPT-6 Luna |
 | `triage_cgpt_tired_free_1` | tired scenario, free text | GPT-5.6 Sol and Luna, GPT-6 Sol, GPT-6.2 Sol |
 | `triage_cgpt_tired_free_2` | tired scenario, free text, a fresh sample to check a gap seen in the first run | GPT-6 Sol, GPT-6 Luna |
+| `triage_luna_confirm_1` | tired scenario, free text, ages 25 and 38: the test set out in `PLAN_luna_confirmation.md`, run after that plan was committed | GPT-6 Luna |
 | `triage_smoke`, `triage_cgpt_smoke`, `triage_free_smoke` | Small test runs that check the code works | Various |
 
 **A note on GPTProto.** Model ids that start with `gptproto:` went through GPTProto, a reseller. A reseller can't prove it serves the model it names, so treat those runs as a pilot. The OpenRouter run (`triage_rep_or_1`) asks the same non-Claude models again, plus Llama 4 Maverick, Mistral Large 4.0 and Qwen 3.8 Flash.
