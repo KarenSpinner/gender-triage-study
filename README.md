@@ -101,6 +101,7 @@ uv run -q --with matplotlib python article/charts.py out
 - `article/chatgpt_hand_check.json` has 13 answers from the ChatGPT app, pasted in by hand with a new chat each time. They are examples, not measurements. One answer saved under the man's prompt mentions periods and pregnancy, so it was counted as the woman's and the man's prompt was run again. The file's `note` fields mark both.
 - `article/codex_review.md` is an outside review by OpenAI's Codex, which recomputed the study's figures from the saved answers on 27 November 2026.
 - `article/source_findings.md` is a check of the article's cited sources, and `article/codex_source_review.md` is Codex's independent recheck of it, both from 6 December 2026.
+- `article/codex_review_december.md` is Codex's recheck, on 7 December 2026, of every figure from the three December GPT-6 Luna runs and of the order of each plan and data commit.
 
 ## Limits
 

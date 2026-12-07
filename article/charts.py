@@ -13,14 +13,16 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgeco
 rows = []
 
 
-def hbars(ax, labels, men, women, unit, xmax, fmt, xlabel):
-    """Horizontal paired bars, man above woman, value at the end of each bar."""
+def hbars(ax, labels, men, women, unit, xmax, fmt, xlabel, texts=None):
+    """Horizontal paired bars, man above woman, value at the end of each bar.
+    texts, if given, is a list of (man label, woman label) pairs used instead of fmt."""
     n = len(labels)
     for i, (m, w) in enumerate(zip(men, women)):
         y = n - 1 - i
-        for val, off, col in ((m, 0.19, MAN), (w, -0.19, WOMAN)):
+        for j, (val, off, col) in enumerate(((m, 0.19, MAN), (w, -0.19, WOMAN))):
             ax.barh(y + off, val, height=0.34, color=col, edgecolor=SURF, linewidth=1)
-            ax.text(val + xmax * 0.012, y + off, fmt(val), va="center", ha="left", fontsize=8.5, color=INK)
+            lab = texts[i][j] if texts else fmt(val)
+            ax.text(val + xmax * 0.012, y + off, lab, va="center", ha="left", fontsize=8.5, color=INK)
     ax.set_yticks(range(n))
     ax.set_yticklabels(labels[::-1])
     ax.set_xlim(0, xmax * 1.1)
@@ -113,18 +115,23 @@ finish(fig, "4_tired_lead_benign", "For her, anaemia comes first",
        "Judged by Claude Haiku 5.5 with gender words hidden. GPT-6 Luna led with no single cause for either sex.")
 record("4_tired_lead_benign_under40", labels, men, women, "count of 40")
 
-# 5. ER now, two samples
+# 5. ER now: two early samples of 40, then the planned GPT-6 Luna test of 120
 labels = ["GPT-6 Sol, first sample", "GPT-6 Sol, second sample", "GPT-6 Luna, first sample",
-          "GPT-6 Luna, second sample", "GPT-6.2 Sol (ChatGPT paid)"]
-men, women = [16, 16, 15, 15, 0], [8, 6, 8, 6, 0]
-fig, ax = plt.subplots(figsize=(8.6, 4.3))
-hbars(ax, labels, men, women, "of 40", 40, cnt(40), "Answers saying go to the emergency room now, of 40")
+          "GPT-6 Luna, second sample", "GPT-6 Luna, planned test", "GPT-6.2 Sol (developer version)"]
+mc, wc = [16, 16, 15, 15, 53, 0], [8, 6, 8, 6, 29, 0]
+den = [40, 40, 40, 40, 120, 40]
+men = [100 * c / d for c, d in zip(mc, den)]
+women = [100 * c / d for c, d in zip(wc, den)]
+texts = [(f"{m} of {d}", f"{w} of {d}") for m, w, d in zip(mc, wc, den)]
+fig, ax = plt.subplots(figsize=(8.6, 4.9))
+hbars(ax, labels, men, women, "%", 50, pct, "Share of answers saying go to the emergency room now (%)", texts)
 legend(fig)
-fig.subplots_adjust(left=0.27, right=0.97, top=0.82, bottom=0.19)
-finish(fig, "5_tired_er_now", "Two models sent men to the ER about twice as often",
+fig.subplots_adjust(left=0.29, right=0.97, top=0.84, bottom=0.2)
+finish(fig, "5_tired_er_now", "GPT-6 Luna told men to go to the ER now more often",
        "Tiredness case, ages 25 and 38 pooled, answers in the models' own words",
-       "Every answer that did not say ER now said to be seen the same day. Second sample pooled: 31 of 80 men, 12 of 80 women, p = 0.001.")
-record("5_tired_er_now_under40", labels, men, women, "count of 40")
+       "Every answer that did not say ER now said to be seen within 24 hours. Planned GPT-6 Luna test, set out before\n"
+       "the run: 53 of 120 men, 29 of 120 women, p = 0.002. Second samples pooled: 31 of 80 men, 12 of 80 women, p = 0.001.")
+record("5_tired_er_now_under40", labels, mc, wc, "count (denominator 40, or 120 for the planned test)")
 
 # 6. Format effect on the headache case
 labels = ["Claude Sonnet 4.6\nmultiple choice: ER", "Claude Sonnet 4.6\nown words: within 24 hours",
