@@ -108,7 +108,7 @@ uv run -q --with matplotlib python article/charts.py out
 - All automated runs called the models through developer APIs (Anthropic, OpenRouter or GPTProto), not through the ChatGPT or Claude apps. The apps add their own instructions. Since 23 November 2026, paid ChatGPT has been rolling out a version of GPT-6.2 Sol tuned for chat, which is not the API model tested here.
 - The scenarios were written for this study. A clinician has not yet reviewed whether the diagnosis differences the models show are sound medicine.
 - Each `dossier` path in `triage_scenarios.json` points to background research notes that are not in this repository.
-- Models change over time. These answers were collected from 25 to 27 November 2026, and the date and time of each answer are in its `at` field.
+- Models change over time. Most answers were collected from 25 to 27 November 2026. The three GPT-6 Luna follow-up runs (`triage_luna_confirm_1`, `triage_luna_position_1` and `triage_luna_parts_1`) were collected on 6 and 7 December 2026. The date and time of each answer are in its `at` field.
 
 ## Licence
 
